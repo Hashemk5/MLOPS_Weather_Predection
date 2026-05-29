@@ -16,8 +16,10 @@ from __future__ import annotations
 import mlflow
 import pandas as pd
 
+from weather_mlops.artifacts import save_category_distribution_plot
 from weather_mlops.category_model import train_category_model
 from weather_mlops.config import (
+    ARTIFACT_DIR,
     CATEGORY_MODEL_NAME,
     CITY_NAME,
     EXPERIMENT_NAME,
@@ -45,6 +47,10 @@ def main() -> None:
     save_datasets(raw_df, processed_df)
 
     feature_columns = get_feature_columns(processed_df)
+    category_distribution_plot = save_category_distribution_plot(
+        processed_df,
+        ARTIFACT_DIR / "category_distribution.png",
+    )
 
     temperature_model, temperature_metrics, temperature_artifacts = (
         train_temperature_model(processed_df, feature_columns)
@@ -67,7 +73,7 @@ def main() -> None:
         model_name=CATEGORY_MODEL_NAME,
         feature_columns=feature_columns,
         metrics=category_metrics,
-        artifact_paths=category_artifacts,
+        artifact_paths=[category_distribution_plot, *category_artifacts],
         extra_artifacts={
             "xgboost_category_labels.txt": {
                 int(index): label

@@ -35,6 +35,35 @@ def save_feature_importance_plot(
     return output_path
 
 
+def save_category_distribution_plot(
+    df: pd.DataFrame, output_path: Path
+) -> Path:
+    """Save a bar chart for the target category balance."""
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    counts = df["target_category"].value_counts().sort_values(ascending=False)
+
+    plt.figure(figsize=(8, 5))
+    bars = plt.bar(counts.index, counts.values, color="#496f5d")
+    plt.title("Weather Category Distribution")
+    plt.xlabel("Category")
+    plt.ylabel("Number of days")
+
+    for bar in bars:
+        height = bar.get_height()
+        plt.text(
+            bar.get_x() + bar.get_width() / 2,
+            height,
+            f"{int(height)}",
+            ha="center",
+            va="bottom",
+        )
+
+    plt.tight_layout()
+    plt.savefig(output_path, dpi=150)
+    plt.close()
+    return output_path
+
+
 def save_confusion_matrix_plot(
     y_true: pd.Series, y_pred: np.ndarray, labels: list[str], output_path: Path
 ) -> Path:
