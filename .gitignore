@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Local IDE files
+.idea/
+
+# MLflow/local run outputs
+mlruns/
+mlflow.db
+mlflow-ui.out.log
+mlflow-ui.err.log
+
+# Generated project outputs
+artifacts/
+data/
+deployment/
+
+# OS files
+.DS_Store
+Thumbs.db
